@@ -7,170 +7,346 @@
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-/* ======================================
-   AS TRANSPORT — DESIGN SYSTEM
-====================================== */
-:root{
-    color-scheme:light;
-    --primary:#1747A6;
-    --primary-dark:#102C67;
-    --primary-light:#EDF3FF;
-    --ink:#192D49;
-    --road:#1747A6;
-    --bg:#FFFFFF;
-    --border:#DCE3ED;
-    --muted:#728096;
-    --ok:#118447;
-    --bad:#DC2626;
+:root {
+    color-scheme: light;
+    --primary: #1747A6;
+    --primary-dark: #102C67;
+    --primary-light: #EDF3FF;
+    --ink: #192D49;
+    --bg: #FFFFFF;
+    --border: #DCE3ED;
+    --muted: #728096;
+    --ok: #118447;
+    --bad: #DC2626;
 }
 
-*{box-sizing:border-box}
-html{width:100%;min-width:0;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{width:100%;min-height:100dvh;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,sans-serif;-webkit-font-smoothing:antialiased}
-[hidden]{display:none!important}
+* { box-sizing: border-box; }
 
-/* ======================================
-   HEADER
-====================================== */
-.as-header{width:100%;padding:26px 20px 28px;background:linear-gradient(120deg,#102C67,#1747A6);border:0;color:#fff}
-.as-header-container{width:100%;max-width:640px;margin:0 auto}
-.as-header h1{margin:0;color:#fff;font-size:clamp(25px,6vw,34px);font-weight:700;line-height:1.3;letter-spacing:1.5px}
-.as-header p{margin:6px 0 0;color:#dce8ff;font-size:14px;font-weight:400}
-
-/* ======================================
-   MAIN CONTAINER
-====================================== */
-main{width:100%;max-width:640px;margin:0 auto;padding:24px 24px calc(30px + env(safe-area-inset-bottom))}
-#f{width:100%;margin:0}
-fieldset{min-width:0;margin:0;padding:0;border:0}
-
-/* ======================================
-   FORM LABEL
-====================================== */
-label,legend{display:block;margin:22px 0 8px;padding:0;color:var(--ink);font-size:15px;font-weight:700}
-fieldset legend{margin-top:0}
-
-/* ======================================
-   INPUT & SELECT
-====================================== */
-input,select,textarea,button{width:100%;min-width:0;min-height:52px;margin:0;padding:12px 15px;background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:12px;font:inherit;line-height:1.5;transition:border-color .2s,background .2s,box-shadow .2s}
-input,select,textarea{font-size:16px}
-input::placeholder,textarea::placeholder{color:#9ca7b8}
-input:hover,select:hover,textarea:hover{border-color:#A5B8D5}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px #1747A615}
-input[type=date],input[type=time]{display:block;width:100%;min-width:0;max-width:100%;appearance:none;-webkit-appearance:none}
-input::-webkit-date-and-time-value{text-align:left}
-textarea{min-height:100px;resize:vertical}
-
-/* ======================================
-   CUSTOM SELECT
-====================================== */
-select{appearance:none;-webkit-appearance:none;padding-right:42px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231747A6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;cursor:pointer}
-select:invalid{color:var(--muted)}
-select option{color:var(--ink);background:#fff}
-
-/* ======================================
-   ROW LAYOUT
-====================================== */
-.row{display:flex;align-items:stretch;gap:12px;width:100%;min-width:0}
-.row>*{min-width:0}
-
-/* ======================================
-   VEHICLE TYPE RADIO
-====================================== */
-.pick{position:relative;display:block;flex:1 1 0;margin:0;cursor:pointer}
-.pick input{position:absolute;width:1px;height:1px;min-height:0;margin:0;padding:0;opacity:0}
-.pick span{display:flex;align-items:center;justify-content:center;min-height:58px;padding:14px 10px;background:#F5F8FD;color:var(--primary-dark);border:1px solid var(--border);border-radius:12px;font-size:16px;font-weight:700;text-align:center;transition:.2s}
-.pick:hover span{background:var(--primary-light);border-color:var(--primary)}
-.pick input:checked+span{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 14px #1747A625}
-.pick input:focus-visible+span{outline:3px solid #90B5FF;outline-offset:3px}
-
-/* ======================================
-   OTHER INPUT
-====================================== */
-#roundOther,#routeOther{margin-top:10px;background:#F5F8FD}
-
-/* ======================================
-   PASSENGER COUNTER
-====================================== */
-.row button[data-step]{display:flex;align-items:center;justify-content:center;flex:0 0 58px;width:58px;min-height:58px;padding:0;background:var(--primary-light);color:var(--primary);border:1px solid #D4E2FA;border-radius:12px;font-size:30px;font-weight:700;cursor:pointer;user-select:none}
-.row button[data-step]:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
-.row button[data-step]:active{transform:scale(.94)}
-.row input[type=number]{flex:1 1 0;width:100%;min-width:0;min-height:58px;padding:10px;text-align:center;font-size:25px;font-weight:700;appearance:textfield;-moz-appearance:textfield}
-.row input[type=number]::-webkit-inner-spin-button,.row input[type=number]::-webkit-outer-spin-button{margin:0;-webkit-appearance:none}
-
-/* ======================================
-   DRIVER INFORMATION
-====================================== */
-#driver,#plate,#phone{background:#fff}
-
-/* ======================================
-   SUBMIT BUTTON
-====================================== */
-#send{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin:30px 0 10px;padding:15px 24px;background:linear-gradient(110deg,#1747A6,#245BC5);color:#fff;border:0;border-radius:14px;box-shadow:0 6px 18px #1747A625;font-size:19px;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
-#send:hover:not(:disabled){background:var(--primary-dark);box-shadow:0 8px 22px #1747A635}
-#send:active:not(:disabled){transform:scale(.98)}
-#send:disabled{background:#B8C7DD;color:#fff;box-shadow:none;cursor:not-allowed;opacity:1}
-
-/* ======================================
-   STATUS MESSAGE
-====================================== */
-#msg{min-height:24px;margin:15px 0 0;padding:0;color:var(--muted);font-size:14px;font-weight:700;text-align:center;overflow-wrap:anywhere}
-#msg:empty{display:none}
-
-/* ======================================
-   TOUCH & ACCESSIBILITY
-====================================== */
-:is(button,input,select,textarea,label){-webkit-tap-highlight-color:transparent}
-button{touch-action:manipulation}
-button:focus-visible{outline:3px solid #90B5FF;outline-offset:3px}
-
-/* ======================================
-   TABLET & DESKTOP
-====================================== */
-@media(min-width:768px){
-.as-header{padding:32px 24px}
-main{padding:35px 24px 45px}
-label,legend{margin-top:24px}
+html {
+    width: 100%;
+    min-width: 0;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
 }
 
-/* ======================================
-   MOBILE
-====================================== */
-@media(max-width:767px){
-.as-header{padding:22px 20px}
-.as-header h1{font-size:27px}
-.as-header p{font-size:13px}
-main{max-width:none;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
-label,legend{margin-top:20px;font-size:15px}
-input,select,textarea{min-height:52px;font-size:16px}
-.row{gap:10px}
-.pick span{min-height:56px}
-.row button[data-step]{width:54px;flex-basis:54px;min-height:56px}
-#send{min-height:56px;margin-top:26px}
+body {
+    width: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 Sarabun, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* ======================================
-   SMALL MOBILE
-====================================== */
-@media(max-width:374px){
-.as-header{padding:20px 16px}
-.as-header h1{font-size:24px}
-main{padding:18px 14px calc(24px + env(safe-area-inset-bottom))}
-.row{gap:8px}
-.row button[data-step]{width:48px;flex-basis:48px}
-.pick span{font-size:15px}
+[hidden] { display: none !important; }
+
+.as-header {
+    width: 100%;
+    padding: 26px 20px 28px;
+    background: linear-gradient(120deg, #102C67, #1747A6);
+    color: #fff;
 }
 
-/* ======================================
-   REDUCED MOTION
-====================================== */
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-*{animation:none!important;transition:none!important}
+.as-header-container {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
 }
-</style>    
+
+.as-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(25px, 6vw, 34px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 1.5px;
+}
+
+.as-header p {
+    margin: 6px 0 0;
+    color: #dce8ff;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+main {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 24px calc(30px + env(safe-area-inset-bottom));
+}
+
+#f { width: 100%; margin: 0; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+label, legend {
+    display: block;
+    margin: 22px 0 8px;
+    padding: 0;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+fieldset legend { margin-top: 0; }
+
+input, select, textarea, button {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    margin: 0;
+    padding: 12px 15px;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font: inherit;
+    line-height: 1.5;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+input, select, textarea { font-size: 16px; }
+input::placeholder, textarea::placeholder { color: #9ca7b8; }
+
+input:hover, select:hover, textarea:hover {
+    border-color: #A5B8D5;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #1747A615;
+}
+
+input[type=date], input[type=time] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+input::-webkit-date-and-time-value { text-align: left; }
+textarea { min-height: 100px; resize: vertical; }
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 42px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231747A6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+    cursor: pointer;
+}
+
+select:invalid { color: var(--muted); }
+select option { color: var(--ink); background: #fff; }
+
+.row {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.row > * { min-width: 0; }
+
+.pick {
+    position: relative;
+    display: block;
+    flex: 1 1 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.pick input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+}
+
+.pick span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    padding: 14px 10px;
+    background: #F5F8FD;
+    color: var(--primary-dark);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    transition: .2s;
+}
+
+.pick:hover span {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.pick input:checked + span {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 14px #1747A625;
+}
+
+.pick input:focus-visible + span {
+    outline: 3px solid #90B5FF;
+    outline-offset: 3px;
+}
+
+#roundOther, #routeOther {
+    margin-top: 10px;
+    background: #F5F8FD;
+}
+
+.row button[data-step] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 58px;
+    width: 58px;
+    min-height: 58px;
+    padding: 0;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #D4E2FA;
+    border-radius: 12px;
+    font-size: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+}
+
+.row button[data-step]:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+.row button[data-step]:active { transform: scale(.94); }
+
+.row input[type=number] {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 58px;
+    padding: 10px;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 700;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.row input[type=number]::-webkit-inner-spin-button,
+.row input[type=number]::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+#driver, #plate, #phone { background: #fff; }
+
+#send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 58px;
+    margin: 30px 0 10px;
+    padding: 15px 24px;
+    background: linear-gradient(110deg, #1747A6, #245BC5);
+    color: #fff;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px #1747A625;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+#send:hover:not(:disabled) {
+    background: var(--primary-dark);
+    box-shadow: 0 8px 22px #1747A635;
+}
+
+#send:active:not(:disabled) { transform: scale(.98); }
+
+#send:disabled {
+    background: #B8C7DD;
+    color: #fff;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+#msg {
+    min-height: 24px;
+    margin: 15px 0 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#msg:empty { display: none; }
+
+:is(button, input, select, textarea, label) {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button { touch-action: manipulation; }
+button:focus-visible { outline: 3px solid #90B5FF; outline-offset: 3px; }
+
+@media (min-width: 768px) {
+    .as-header { padding: 32px 24px; }
+    main { padding: 35px 24px 45px; }
+    label, legend { margin-top: 24px; }
+}
+
+@media (max-width: 767px) {
+    .as-header { padding: 22px 20px; }
+    .as-header h1 { font-size: 27px; }
+    .as-header p { font-size: 13px; }
+    main {
+        max-width: none;
+        padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+    }
+    label, legend { margin-top: 20px; font-size: 15px; }
+    input, select, textarea { min-height: 52px; font-size: 16px; }
+    .row { gap: 10px; }
+    .pick span { min-height: 56px; }
+    .row button[data-step] { width: 54px; flex-basis: 54px; min-height: 56px; }
+    #send { min-height: 56px; margin-top: 26px; }
+}
+
+@media (max-width: 374px) {
+    .as-header { padding: 20px 16px; }
+    .as-header h1 { font-size: 24px; }
+    main { padding: 18px 14px calc(24px + env(safe-area-inset-bottom)); }
+    .row { gap: 8px; }
+    .row button[data-step] { width: 48px; flex-basis: 48px; }
+    .pick span { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+}
+</style>
 </head>
+
 <body>
 <header class="as-header">
     <div class="as-header-container">
@@ -178,127 +354,165 @@ html{scroll-behavior:auto}
         <p>ระบบบันทึกรอบรถรับส่งพนักงาน</p>
     </div>
 </header>
+
 <main>
-<form id="f">
-<fieldset><legend>ประเภทรถ</legend><div class="row">
-<label class="pick"><input type="radio" name="type" value="รถตู้" required><span>รถตู้</span></label>
-<label class="pick"><input type="radio" name="type" value="รถมินิบัส"><span>มินิบัส</span></label>
-</div></fieldset>
-<label for="date">วันที่</label><input id="date" name="date" type="date" required>
-<label for="time">เวลา</label><input id="time" name="time" type="time" required>
-<label for="round">รอบรับ</label><select id="round" name="round" required></select>
-<input id="roundOther" placeholder="พิมพ์ชื่อรอบ" aria-label="รอบอื่นๆ" hidden>
-<label for="route">สายรถ</label><select id="route" name="route" required></select>
-<input id="routeOther" placeholder="พิมพ์ชื่อสาย" aria-label="สายอื่นๆ" hidden>
-<label for="count">จำนวนพนักงาน</label>
-<div class="row"><button type="button" data-step="-1" aria-label="ลด">−</button><input id="count" name="count" type="number" inputmode="numeric" min="0" max="60" required><button type="button" data-step="1" aria-label="เพิ่ม">+</button></div>
-<label for="driver">ชื่อผู้ขับ</label><input id="driver" name="driver" required maxlength="80">
-<label for="plate">ทะเบียนรถ</label><input id="plate" name="plate" required maxlength="30">
-<label for="phone">เบอร์โทร</label><input id="phone" name="phone" type="tel" inputmode="numeric" pattern="0[0-9]{8,9}" title="ตัวเลข 9-10 หลัก ขึ้นต้นด้วย 0" required>
-<label for="note">หมายเหตุ (ไม่ใส่ก็ได้)</label><textarea id="note" name="note" rows="2" maxlength="300"></textarea>
-<button id="send" disabled>บันทึก</button>
-<p id="msg" role="status">กำลังโหลด...</p>
-</form>
+    <form id="f">
+        <fieldset>
+            <legend>ประเภทรถ</legend>
+            <div class="row">
+                <label class="pick">
+                    <input type="radio" name="type" value="รถตู้" required>
+                    <span>รถตู้</span>
+                </label>
+                <label class="pick">
+                    <input type="radio" name="type" value="รถมินิบัส">
+                    <span>มินิบัส</span>
+                </label>
+            </div>
+        </fieldset>
+
+        <label for="date">วันที่</label>
+        <input id="date" name="date" type="date" required>
+
+        <label for="time">เวลา</label>
+        <input id="time" name="time" type="time" required>
+
+        <label for="round">รอบรับ</label>
+        <select id="round" name="round" required></select>
+        <input id="roundOther" placeholder="พิมพ์ชื่อรอบ" aria-label="รอบอื่นๆ" hidden>
+
+        <label for="route">สายรถ</label>
+        <select id="route" name="route" required></select>
+        <input id="routeOther" placeholder="พิมพ์ชื่อสาย" aria-label="สายอื่นๆ" hidden>
+
+        <label for="count">จำนวนพนักงาน</label>
+        <div class="row">
+            <button type="button" data-step="-1" aria-label="ลด">−</button>
+            <input id="count" name="count" type="number" inputmode="numeric" min="0" max="60" required>
+            <button type="button" data-step="1" aria-label="เพิ่ม">+</button>
+        </div>
+
+        <label for="driver">ชื่อผู้ขับ</label>
+        <input id="driver" name="driver" required maxlength="80">
+
+        <label for="plate">ทะเบียนรถ</label>
+        <input id="plate" name="plate" required maxlength="30">
+
+        <label for="phone">เบอร์โทร</label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric"
+               pattern="0[0-9]{8,9}" title="ตัวเลข 9-10 หลัก ขึ้นต้นด้วย 0" required>
+
+        <label for="note">หมายเหตุ (ไม่ใส่ก็ได้)</label>
+        <textarea id="note" name="note" rows="2" maxlength="300"></textarea>
+
+        <button id="send" type="submit" disabled>บันทึก</button>
+        <p id="msg" role="status">กำลังโหลด...</p>
+    </form>
 </main>
+
 <script>
 const LIFF_ID = '2013442444-9MYCfwrW';
 const API = 'https://script.google.com/macros/s/AKfycby-tHQFZHZmW1bHaFgvE-XpqTLcIbsHjhotAgZPa5g29K2vsFmgbO8pSLsd1MPdzKh3Ww/exec';
 
-const $ = id => document.getElementById(id), f = $('f');
+const $ = id => document.getElementById(id);
+const f = $('f');
+
 const ROUNDS = 'เข้ากะเช้า,ออกกะเช้า,เข้าออฟฟิศ,ออก 16.15น.,ออก 17.15น.,เข้ากะกลางคืน,ออกกะกลางคืน,อื่นๆ';
 const ROUTES = 'บางแสน,เซ็นทรัล,เฉลิมไทย,วัดอู่,พนัสนิคม,แฟลต,ริมคลอง,แฟลต-ริมคลอง,ลิฟท์แก้ว,บางพลี,บ้านบึง,บ้านเซิด,บ้านสวน,พานทอง,ท้องคุ้ง,อีสแลนด์,อื่นๆ';
+
 for (const [id, list] of [['round', ROUNDS], ['route', ROUTES]]) {
-  $(id).add(new Option('-- แตะเพื่อเลือก --', ''));
-  list.split(',').forEach(v => $(id).add(new Option(v)));
-  $(id).onchange = () => { const o = $(id + 'Other'); o.hidden = $(id).value !== 'อื่นๆ'; o.required = !o.hidden; };
+    const select = $(id);
+    const other = $(id + 'Other');
+
+    select.add(new Option('-- แตะเพื่อเลือก --', ''));
+    list.split(',').forEach(value => select.add(new Option(value)));
+
+    select.onchange = () => {
+        other.hidden = select.value !== 'อื่นๆ';
+        other.required = !other.hidden;
+    };
 }
-const pad = n => String(n).padStart(2, '0');
+
+const pad = number => String(number).padStart(2, '0');
+
 function resetWhen() {
-  const n = new Date();
-  $('date').value = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
-  $('time').value = pad(n.getHours()) + ':' + pad(n.getMinutes());
+    const now = new Date();
+    $('date').value = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    $('time').value = pad(now.getHours()) + ':' + pad(now.getMinutes());
 }
-document.querySelectorAll('[data-step]').forEach(b => b.onclick = () =>
-  $('count').value = Math.min(60, Math.max(0, (+$('count').value || 0) + +b.dataset.step)));
+
+document.querySelectorAll('[data-step]').forEach(button => {
+    button.onclick = () => {
+        const count = Number($('count').value) || 0;
+        $('count').value = Math.min(60, Math.max(0, count + Number(button.dataset.step)));
+    };
+});
 
 async function call(data) {
-  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...data, token: liff.getIDToken() }) });
-  const j = await r.json();
-  if (j.error === 'auth') { liff.logout(); location.reload(); }
-  if (!j.ok) throw new Error(j.error);
-  return j;
+    const response = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ ...data, token: liff.getIDToken() }),
+    });
+
+    const result = await response.json();
+
+    if (result.error === 'auth') {
+        liff.logout();
+        location.reload();
+    }
+
+    if (!result.ok) throw new Error(result.error);
+    return result;
 }
-const say = (t, c) => { $('msg').textContent = t; $('msg').style.color = c ? 'var(--' + c + ')' : ''; };
+
+function say(message, color) {
+    $('msg').textContent = message;
+    $('msg').style.color = color ? 'var(--' + color + ')' : '';
+}
+
 let requestId = String(Date.now()) + Math.random();
 
 (async () => {
-  resetWhen();
-  try {
-    await liff.init({ liffId: LIFF_ID });
-    if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
-    const { profile } = await call({ action: 'load' });
-    if (profile) {
-      for (const k of ['driver', 'plate', 'phone']) $(k).value = profile[k];
-      if (profile.type) f.elements.type.value = profile.type;
+    resetWhen();
+
+    try {
+        await liff.init({ liffId: LIFF_ID });
+
+        if (!liff.isLoggedIn()) {
+            return liff.login({ redirectUri: location.href });
+        }
+
+        const { profile } = await call({ action: 'load' });
+
+        if (profile) {
+            for (const key of ['driver', 'plate', 'phone']) {
+                $(key).value = profile[key];
+            }
+
+            if (profile.type) f.elements.type.value = profile.type;
+        }
+
+        $('send').disabled = false;
+        say('');
+    } catch (error) {
+        say('เปิดไม่สำเร็จ ปิดแล้วเปิดใหม่อีกครั้ง', 'bad');
     }
-    $('send').disabled = false; say('');
-  } catch (e) { say('เปิดไม่สำเร็จ ปิดแล้วเปิดใหม่อีกครั้ง', 'bad'); }
 })();
 
-   async function sendLineSummary(d){
-
-    const context = liff.getContext();
-
-    if(!liff.isInClient() || !context ||
-       !['utou','group','room'].includes(context.type)){
-        return false;
-    }
-
-    const date = new Date(d.date + 'T00:00:00')
-        .toLocaleDateString('th-TH');
-
-    const message = [
-        'AS TRANSPORT',
-        '✅ บันทึกรอบรถสำเร็จ',
-        '',
-        'วันที่: ' + date,
-        'เวลา: ' + d.time + ' น.',
-        'ประเภทรถ: ' + d.type,
-        'รอบรับ: ' + d.round,
-        'สายรถ: ' + d.route,
-        'จำนวนพนักงาน: ' + d.count + ' คน',
-        'ชื่อผู้ขับ: ' + d.driver,
-        'ทะเบียนรถ: ' + d.plate,
-        '',
-        'บันทึกข้อมูลเรียบร้อยแล้ว'
-    ].join('\n');
-
-    await liff.sendMessages([
-        {
-            type: 'text',
-            text: message
-        }
-    ]);
-
-    return true;
-}
-
-f.onsubmit = async e => {
-
-    e.preventDefault();
-
-    // ป้องกันการกดบันทึกซ้ำ
+f.onsubmit = async event => {
+    event.preventDefault();
     if ($('send').disabled) return;
 
-    const d = Object.fromEntries(new FormData(f));
+    const data = Object.fromEntries(new FormData(f));
 
-    // ตรวจสอบรอบรถและสายรถอื่นๆ
-    for (const k of ['round', 'route']) {
-        if (d[k] === 'อื่นๆ') {
-            d[k] = $(k + 'Other').value.trim();
+    for (const key of ['round', 'route']) {
+        if (data[key] === 'อื่นๆ') {
+            const other = $(key + 'Other');
+            data[key] = other.value.trim();
 
-            if (!d[k]) {
-                $(k + 'Other').focus();
+            if (!data[key]) {
+                other.focus();
                 say('กรุณากรอกข้อมูลให้ครบถ้วน', 'bad');
                 return;
             }
@@ -307,72 +521,44 @@ f.onsubmit = async e => {
 
     $('send').disabled = true;
     $('send').textContent = 'กำลังบันทึก...';
-
     say('กำลังบันทึกข้อมูล...');
 
-    try {
+    let result;
 
-        // บันทึกลง Google Sheet
-        await call({
+    try {
+        result = await call({
             action: 'save',
             requestId,
-            ...d
+            ...data,
         });
-
-    } catch (err) {
-
-        console.error('Save error:', err);
-
+    } catch (error) {
+        console.error('Save error:', error);
         say('❌ ยังไม่ยืนยันผลการบันทึก กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่', 'bad');
-
         $('send').disabled = false;
         $('send').textContent = 'บันทึก';
-
         return;
     }
 
-    // สร้าง Request ID ใหม่หลังบันทึกสำเร็จ
     requestId = String(Date.now()) + Math.random();
 
-    // ส่งสรุปข้อมูลเข้า LINE
-    let chatSent = false;
-
-    try {
-
-        say('บันทึกข้อมูลแล้ว กำลังส่งข้อความเข้า LINE...');
-
-        chatSent = await sendLineSummary(d);
-
-    } catch (error) {
-
-        console.warn('LINE message error:', error);
-
-    }
-
-    // ล้างข้อมูลรอบรถ
-    for (const id of ['round', 'route', 'count', 'note']) {
+    for (const id of ['round', 'route', 'count', 'note', 'roundOther', 'routeOther']) {
         $(id).value = '';
     }
 
-    $('roundOther').value = '';
-    $('routeOther').value = '';
-
     $('round').onchange();
     $('route').onchange();
-
     resetWhen();
 
-    // แสดงผลการบันทึก
-    say(
-        chatSent
-            ? '✅ บันทึกข้อมูลและส่งเข้า LINE สำเร็จ'
-            : '✅ บันทึกข้อมูลสำเร็จ แต่ไม่ได้ส่งข้อความเข้า LINE',
-        'ok'
-    );
+    const message = result.lineSent === true
+        ? '✅ บันทึกข้อมูลและแจ้งเตือนเข้ากลุ่ม LINE สำเร็จ'
+        : result.lineSent === false
+            ? '⚠️ บันทึกข้อมูลแล้ว แต่แจ้งเตือนเข้ากลุ่ม LINE ไม่สำเร็จ'
+            : '✅ บันทึกข้อมูลแล้ว ยังไม่ยืนยันสถานะแจ้งเตือน LINE';
+
+    say(message, result.lineSent === false ? 'bad' : 'ok');
 
     $('send').disabled = false;
     $('send').textContent = 'บันทึก';
-
 };
 </script>
 </body>
