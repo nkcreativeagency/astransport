@@ -245,20 +245,134 @@ let requestId = String(Date.now()) + Math.random();
   } catch (e) { say('เปิดไม่สำเร็จ ปิดแล้วเปิดใหม่อีกครั้ง', 'bad'); }
 })();
 
+   async function sendLineSummary(d){
+
+    const context = liff.getContext();
+
+    if(!liff.isInClient() || !context ||
+       !['utou','group','room'].includes(context.type)){
+        return false;
+    }
+
+    const date = new Date(d.date + 'T00:00:00')
+        .toLocaleDateString('th-TH');
+
+    const message = [
+        'AS TRANSPORT',
+        '✅ บันทึกรอบรถสำเร็จ',
+        '',
+        'วันที่: ' + date,
+        'เวลา: ' + d.time + ' น.',
+        'ประเภทรถ: ' + d.type,
+        'รอบรับ: ' + d.round,
+        'สายรถ: ' + d.route,
+        'จำนวนพนักงาน: ' + d.count + ' คน',
+        'ชื่อผู้ขับ: ' + d.driver,
+        'ทะเบียนรถ: ' + d.plate,
+        '',
+        'บันทึกข้อมูลเรียบร้อยแล้ว'
+    ].join('\n');
+
+    await liff.sendMessages([
+        {
+            type: 'text',
+            text: message
+        }
+    ]);
+
+    return true;
+}
+
 f.onsubmit = async e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(f));
-  for (const k of ['round', 'route']) if (d[k] === 'อื่นๆ') d[k] = $(k + 'Other').value.trim();
-  $('send').disabled = true; say('กำลังบันทึก...');
-  try {
-    await call({ action: 'save', requestId, ...d });
+
+    e.preventDefault();
+
+    // ป้องกันการกดบันทึกซ้ำ
+    if ($('send').disabled) return;
+
+    const d = Object.fromEntries(new FormData(f));
+
+    // ตรวจสอบรอบรถและสายรถอื่นๆ
+    for (const k of ['round', 'route']) {
+        if (d[k] === 'อื่นๆ') {
+            d[k] = $(k + 'Other').value.trim();
+
+            if (!d[k]) {
+                $(k + 'Other').focus();
+                say('กรุณากรอกข้อมูลให้ครบถ้วน', 'bad');
+                return;
+            }
+        }
+    }
+
+    $('send').disabled = true;
+    $('send').textContent = 'กำลังบันทึก...';
+
+    say('กำลังบันทึกข้อมูล...');
+
+    try {
+
+        // บันทึกลง Google Sheet
+        await call({
+            action: 'save',
+            requestId,
+            ...d
+        });
+
+    } catch (err) {
+
+        console.error('Save error:', err);
+
+        say('❌ ยังไม่ยืนยันผลการบันทึก กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่', 'bad');
+
+        $('send').disabled = false;
+        $('send').textContent = 'บันทึก';
+
+        return;
+    }
+
+    // สร้าง Request ID ใหม่หลังบันทึกสำเร็จ
     requestId = String(Date.now()) + Math.random();
-    for (const id of ['round', 'route', 'count', 'note']) $(id).value = '';
-    $('roundOther').value = $('routeOther').value = '';
-    $('round').onchange(); $('route').onchange(); resetWhen();
-    say('✅ บันทึกแล้ว ' + d.route + ' ' + d.count + ' คน', 'ok');
-  } catch (err) { say('❌ ยังไม่บันทึก เช็กเน็ตแล้วกดใหม่', 'bad'); }
-  $('send').disabled = false;
+
+    // ส่งสรุปข้อมูลเข้า LINE
+    let chatSent = false;
+
+    try {
+
+        say('บันทึกข้อมูลแล้ว กำลังส่งข้อความเข้า LINE...');
+
+        chatSent = await sendLineSummary(d);
+
+    } catch (error) {
+
+        console.warn('LINE message error:', error);
+
+    }
+
+    // ล้างข้อมูลรอบรถ
+    for (const id of ['round', 'route', 'count', 'note']) {
+        $(id).value = '';
+    }
+
+    $('roundOther').value = '';
+    $('routeOther').value = '';
+
+    $('round').onchange();
+    $('route').onchange();
+
+    resetWhen();
+
+    // แสดงผลการบันทึก
+    say(
+        chatSent
+            ? '✅ บันทึกข้อมูลและส่งเข้า LINE สำเร็จ'
+            : '✅ บันทึกข้อมูลสำเร็จ แต่ไม่ได้ส่งข้อความเข้า LINE',
+        'ok'
+    );
+
+    $('send').disabled = false;
+    $('send').textContent = 'บันทึก';
+
 };
 </script>
 </body>
