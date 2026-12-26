@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บันทึกรอบรถรับส่ง</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{color-scheme:light;--ink:#14213d;--road:#ffc400;--bg:#eef1f5;--ok:#0a7d3b;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Sarabun,sans-serif}
+header{background:var(--road);padding:14px 16px;border-bottom:6px solid var(--ink)}
+h1{margin:0;font-size:24px}
+main{max-width:520px;margin:auto;padding:16px}
+label,legend{display:block;font-weight:700;margin:18px 0 6px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+input,select,textarea,button{font:inherit;width:100%;min-height:54px;border:2px solid #8b94a7;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:10px}
+.pick{flex:1;margin:0}
+.pick input{position:absolute;opacity:0;width:1px;min-height:0}
+.pick span{display:block;text-align:center;padding:14px;border:2px solid #8b94a7;border-radius:10px;background:#fff}
+.pick input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pick input:focus-visible+span{outline:4px solid var(--road)}
+.row button{width:70px;font-size:28px;font-weight:700}
+.row input[type=number]{text-align:center;font-size:24px}
+#send{margin:24px 0 8px;background:var(--ink);color:#fff;font-size:22px;font-weight:700}
+#send:disabled{opacity:.5}
+#msg{font-weight:700;text-align:center;min-height:30px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>🚐 บันทึกรอบรถ</h1></header>
+<main>
+<form id="f">
+<fieldset><legend>ประเภทรถ</legend><div class="row">
+<label class="pick"><input type="radio" name="type" value="รถตู้" required><span>รถตู้</span></label>
+<label class="pick"><input type="radio" name="type" value="รถมินิบัส"><span>มินิบัส</span></label>
+</div></fieldset>
+<label for="date">วันที่</label><input id="date" name="date" type="date" required>
+<label for="time">เวลา</label><input id="time" name="time" type="time" required>
+<label for="round">รอบรับ</label><select id="round" name="round" required></select>
+<input id="roundOther" placeholder="พิมพ์ชื่อรอบ" aria-label="รอบอื่นๆ" hidden>
+<label for="route">สายรถ</label><select id="route" name="route" required></select>
+<input id="routeOther" placeholder="พิมพ์ชื่อสาย" aria-label="สายอื่นๆ" hidden>
+<label for="count">จำนวนพนักงาน</label>
+<div class="row"><button type="button" data-step="-1" aria-label="ลด">−</button><input id="count" name="count" type="number" inputmode="numeric" min="0" max="60" required><button type="button" data-step="1" aria-label="เพิ่ม">+</button></div>
+<label for="driver">ชื่อผู้ขับ</label><input id="driver" name="driver" required maxlength="80">
+<label for="plate">ทะเบียนรถ</label><input id="plate" name="plate" required maxlength="30">
+<label for="phone">เบอร์โทร</label><input id="phone" name="phone" type="tel" inputmode="numeric" pattern="0[0-9]{8,9}" title="ตัวเลข 9-10 หลัก ขึ้นต้นด้วย 0" required>
+<label for="note">หมายเหตุ (ไม่ใส่ก็ได้)</label><textarea id="note" name="note" rows="2" maxlength="300"></textarea>
+<button id="send" disabled>บันทึก</button>
+<p id="msg" role="status">กำลังโหลด...</p>
+</form>
+</main>
+<script>
+const LIFF_ID = 'ใส่_LIFF_ID';
+const API = 'ใส่_URL_Apps_Script';
+
+const $ = id => document.getElementById(id), f = $('f');
+const ROUNDS = 'เข้ากะเช้า,ออกกะเช้า,เข้าออฟฟิศ,ออก 16.15น.,ออก 17.15น.,เข้ากะกลางคืน,ออกกะกลางคืน,อื่นๆ';
+const ROUTES = 'บางแสน,เซ็นทรัล,เฉลิมไทย,วัดอู่,พนัสนิคม,แฟลต,ริมคลอง,แฟลต-ริมคลอง,ลิฟท์แก้ว,บางพลี,บ้านบึง,บ้านเซิด,บ้านสวน,พานทอง,ท้องคุ้ง,อีสแลนด์,อื่นๆ';
+for (const [id, list] of [['round', ROUNDS], ['route', ROUTES]]) {
+  $(id).add(new Option('-- แตะเพื่อเลือก --', ''));
+  list.split(',').forEach(v => $(id).add(new Option(v)));
+  $(id).onchange = () => { const o = $(id + 'Other'); o.hidden = $(id).value !== 'อื่นๆ'; o.required = !o.hidden; };
+}
+const pad = n => String(n).padStart(2, '0');
+function resetWhen() {
+  const n = new Date();
+  $('date').value = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
+  $('time').value = pad(n.getHours()) + ':' + pad(n.getMinutes());
+}
+document.querySelectorAll('[data-step]').forEach(b => b.onclick = () =>
+  $('count').value = Math.min(60, Math.max(0, (+$('count').value || 0) + +b.dataset.step)));
+
+async function call(data) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...data, token: liff.getIDToken() }) });
+  const j = await r.json();
+  if (j.error === 'auth') { liff.logout(); location.reload(); }
+  if (!j.ok) throw new Error(j.error);
+  return j;
+}
+const say = (t, c) => { $('msg').textContent = t; $('msg').style.color = c ? 'var(--' + c + ')' : ''; };
+let requestId = String(Date.now()) + Math.random();
+
+(async () => {
+  resetWhen();
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
+    const { profile } = await call({ action: 'load' });
+    if (profile) {
+      for (const k of ['driver', 'plate', 'phone']) $(k).value = profile[k];
+      if (profile.type) f.elements.type.value = profile.type;
+    }
+    $('send').disabled = false; say('');
+  } catch (e) { say('เปิดไม่สำเร็จ ปิดแล้วเปิดใหม่อีกครั้ง', 'bad'); }
+})();
+
+f.onsubmit = async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f));
+  for (const k of ['round', 'route']) if (d[k] === 'อื่นๆ') d[k] = $(k + 'Other').value.trim();
+  $('send').disabled = true; say('กำลังบันทึก...');
+  try {
+    await call({ action: 'save', requestId, ...d });
+    requestId = String(Date.now()) + Math.random();
+    for (const id of ['round', 'route', 'count', 'note']) $(id).value = '';
+    $('roundOther').value = $('routeOther').value = '';
+    $('round').onchange(); $('route').onchange(); resetWhen();
+    say('✅ บันทึกแล้ว ' + d.route + ' ' + d.count + ' คน', 'ok');
+  } catch (err) { say('❌ ยังไม่บันทึก เช็กเน็ตแล้วกดใหม่', 'bad'); }
+  $('send').disabled = false;
+};
+</script>
+</body>
+</html>
